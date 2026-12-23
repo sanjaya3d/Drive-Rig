@@ -1,0 +1,21 @@
+schema_version = "1.0.0"
+
+id = "drive_rig"
+version = "1.5.0"
+name = "Drive-Rig"
+tagline = "Constraint-based vehicle rigs with suspension and body dynamics"
+maintainer = "Sanjaya3D"
+type = "add-on"
+
+website = "https://github.com/sanjaya3d"
+
+tags = ["Rigging", "Animation"]
+
+blender_version_min = "4.2.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+copyright = [
+  "2026 Sanjaya3D",
+]
