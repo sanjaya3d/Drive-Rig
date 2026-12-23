@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drive-Rig: every vehicle rig, one click</title>
+<meta name="description" content="Drive-Rig is a free, open-source Blender 4.2+ add-on that builds a complete vehicle rig from your body and four wheels: controllers, Ackermann steering, suspension, brakes, WASD driving and Follow Path.">
+<meta name="theme-color" content="#0e0f11">
+<meta property="og:title" content="Drive-Rig: every vehicle rig, one click"><meta property="og:description" content="A free, open-source Blender add-on for constraint-based vehicle rigs. Version 1.5.0."><meta property="og:type" content="website"><meta property="og:image" content="images/banner.png">
+<link rel="icon" href="images/drive-rig-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Drive-Rig","softwareVersion":"1.5.0","applicationCategory":"MultimediaApplication","operatingSystem":"Blender 4.2+","license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Person","name":"SANJAYA3D"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{--bg:#0e0f11;--s1:#15171a;--s2:#1c1e22;--ln:#2a2d32;--tx:#eceee9;--mu:#8c9199;--or:#f5792a;--bl:#4a90ff;--am:#ffb020;--gr:#4dff5a;--ye:#f0b400;--sf:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:var(--sf);font-weight:400;margin:0;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(38px,5.4vw,72px)}h3{font-size:28px}em{color:var(--or)}
+p{margin:0 0 14px}a{color:var(--or)}.mu{color:var(--mu)}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.sk{position:absolute;left:-999px}.sk:focus{left:12px;top:12px;z-index:99;background:#fff;color:#000;padding:8px 12px}
+.isl{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:20px;padding:8px 8px 8px 18px;background:rgba(21,23,26,.8);backdrop-filter:blur(12px);border:1px solid var(--ln);border-radius:999px;box-shadow:0 20px 50px -20px #000;max-width:calc(100vw - 20px)}
+.lg{display:flex;align-items:center;gap:9px;font:400 24px var(--sf);color:var(--tx);text-decoration:none}.lg img{width:24px;height:24px;border-radius:6px}
+.rl{list-style:none;display:flex;margin:0;padding:0}
+.rl li{display:flex;align-items:center}.rl li+li:before{content:"";width:20px;height:2px;margin:0 8px;background:#33363c;transition:background .5s}
+.rl a{display:flex;align-items:center;gap:8px;color:var(--mu);text-decoration:none;font-size:13px;padding:6px 0}
+.rl i{width:9px;height:9px;border-radius:50%;background:#3a3d44;transition:.4s}
+.rl .done:before,.rl .cur:before{background:var(--or)}.rl .done i{background:var(--or)}
+.rl .cur i{background:var(--or);box-shadow:0 0 0 4px rgba(245,121,42,.25),0 0 14px var(--or)}.rl .cur a{color:var(--tx)}
+.cta{background:var(--or);color:#160a03!important;border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+#mn{display:none;border:1px solid var(--ln);background:var(--s2);color:var(--tx);border-radius:999px;padding:8px 14px;font:500 13px Inter}
+.nm{display:none;position:absolute;top:58px;left:0;right:0;background:var(--s1);border:1px solid var(--ln);border-radius:20px;padding:10px 20px}.nm.o{display:block}.nm a{display:block;padding:10px 0;color:var(--tx);text-decoration:none;border-bottom:1px solid var(--ln)}.nm a:last-child{border:0}
+header{max-width:1360px;margin:auto;min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;padding:110px 5vw 30px}
+.ey{display:inline-block;border:1px solid var(--ln);border-radius:99px;padding:5px 14px;font-size:13px;color:var(--mu);margin-bottom:22px}
+h1{font-size:clamp(46px,6.6vw,96px)}
+.wd{display:inline-block;opacity:0;transform:translateY(.45em);animation:wd .7s forwards;animation-delay:calc(var(--i)*.1s + .2s)}
+.sx s{text-decoration:none;position:relative;animation:dim .5s 1.5s forwards}.sx s:after{content:"";position:absolute;left:-3%;top:54%;height:.07em;width:0;background:var(--or);animation:stk .45s 1.2s forwards}
+.nw{animation-delay:1.7s!important;color:var(--or);font-style:italic}.nw+.nw{animation-delay:1.82s!important}
+@keyframes wd{to{opacity:1;transform:none}}@keyframes stk{to{width:106%}}@keyframes dim{to{color:#5a5f67}}
+.hp{color:var(--mu);font-size:19px;max-width:46ch;margin:24px 0 28px;opacity:0;animation:wd .8s 2.1s forwards}
+.bt{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.hb{opacity:0;animation:wd .8s 2.3s forwards}
+.b1,.b2{display:inline-block;padding:14px 26px;border-radius:14px;font-weight:600;text-decoration:none;transition:transform .2s}
+.b1{background:var(--or);color:#160a03;box-shadow:0 6px 0 #a64a0e,0 20px 36px -14px rgba(245,121,42,.6)}.b2{border:1px solid var(--ln);color:var(--tx);background:var(--s1)}.b1:hover,.b2:hover{transform:translateY(-2px)}
+#stage{height:min(66vh,620px);min-height:340px;cursor:grab;touch-action:pan-y;border-radius:26px;background:radial-gradient(circle at 50% 60%,#1d1812,transparent 70%);overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%}#stage img{width:100%;height:100%;object-fit:cover}
+section{max-width:1200px;margin:auto;padding:100px 5vw}
+.nb{color:var(--or);font:500 13px Inter;letter-spacing:.14em;margin-right:10px}.lead{color:var(--mu);max-width:58ch;font-size:18px;margin:16px 0 40px}
+.win{max-width:1200px;margin:0 auto;border:1px solid var(--ln);border-radius:24px;background:var(--s1);box-shadow:0 50px 100px -50px #000;overflow:hidden;opacity:0;transform:translateY(70px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.win.up{opacity:1;transform:none}
+.wh{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--ln);font-size:14px}.wh b{font-weight:500}.wh .mu{margin-right:auto}
+.sts{font-size:13px;color:var(--mu);display:flex;align-items:center;gap:8px}.sts:before{content:"";width:8px;height:8px;border-radius:50%;background:#555}.sts.r:before{background:var(--or);animation:bl 1s infinite}.sts.d:before{background:var(--gr)}@keyframes bl{50%{opacity:.3}}
+.run{border:0;border-radius:10px;background:var(--or);color:#160a03;font:600 14px Inter;padding:9px 18px;cursor:pointer}
+.wb{display:grid;grid-template-columns:1.1fr .9fr}.fl{padding:22px;border-right:1px solid var(--ln)}.pa{padding:22px;display:grid;gap:18px;align-content:start}
+.st{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--s2);border:1px solid var(--ln);border-left:3px solid var(--c);border-radius:14px;padding:12px 16px;cursor:pointer;transition:.35s}
+.st small{display:block;color:var(--c);font:600 11px Inter;letter-spacing:.1em;text-transform:uppercase}.st b{display:block;font-weight:600}.st span{color:var(--mu);font-size:13.5px}
+.st.lit{box-shadow:0 0 0 1px var(--c),0 0 34px -10px var(--c);background:#202328}.st.sel{outline:2px solid rgba(255,255,255,.35);outline-offset:2px}.st.off{opacity:.32}
+.lk{height:22px;width:2px;margin:0 auto;background:#30333a;position:relative;overflow:hidden}.lk:after{content:"";position:absolute;inset:0;transform:translateY(-100%);background:linear-gradient(var(--or),var(--or))}.lk.on:after{transform:none;transition:transform .5s}
+.b2r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}.sg{display:flex;background:var(--s2);border:1px solid var(--ln);border-radius:10px;padding:3px}
+.sg button{border:0;background:none;color:var(--mu);font:500 13px Inter;padding:7px 13px;border-radius:8px;cursor:pointer}.sg button[aria-pressed=true]{background:var(--or);color:#160a03}
+.sw{width:46px;height:26px;border-radius:99px;border:1px solid var(--ln);background:var(--s2);position:relative;cursor:pointer;padding:0}.sw:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#777;transition:.25s}.sw[aria-checked=true]{background:var(--or)}.sw[aria-checked=true]:after{left:23px;background:#fff}
+.sl{background:var(--or);color:#160a03;border-radius:18px;padding:20px 22px;box-shadow:0 8px 0 #a64a0e,0 24px 40px -18px rgba(245,121,42,.55)}.sl span{font-size:13px;font-weight:500}.sl b{display:block;font:400 64px/1 var(--sf)}
+.rs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px;color:var(--mu)}.rs b{display:block;font:400 30px var(--sf);color:var(--tx)}
+.dt{background:var(--s2);border:1px solid var(--ln);border-radius:14px;padding:16px}.dt small{color:var(--mu);font-size:12px}.dt h3{font-size:26px;margin:4px 0 6px}.dt p{margin:0;color:var(--mu);font-size:14.5px}
+.tk{overflow:hidden;margin-top:34px;border-block:1px solid var(--ln);padding:14px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.tr{display:flex;gap:44px;width:max-content;animation:tk 45s linear infinite}.tr span{white-space:nowrap;color:var(--mu)}.tr b{color:var(--or);margin-right:8px}@keyframes tk{to{transform:translateX(-50%)}}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}.fg .sl b{font-size:72px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}.chips button{border:1px solid var(--ln);background:var(--s1);color:var(--tx);border-radius:99px;padding:10px 18px;font:500 14px Inter;cursor:pointer;display:flex;align-items:center;gap:9px}.chips button i{width:10px;height:10px;border-radius:50%;background:var(--c)}.chips button[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 24px -8px var(--c)}
+.pl{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}.card{background:var(--s1);border:1px solid var(--ln);border-radius:22px;padding:26px}
+#car svg{width:100%;height:auto;display:block}#bd{transform-box:view-box;transform-origin:210px 128px}
+[data-m=dive] #bd{animation:dv 2.6s ease-in-out infinite}[data-m=squat] #bd{animation:sq 2.6s ease-in-out infinite}[data-m=bounce] #bd{animation:bn 2.6s ease-out infinite}
+@keyframes dv{0%,100%{transform:none}35%,60%{transform:rotate(3.4deg)}}@keyframes sq{0%,100%{transform:none}35%,60%{transform:rotate(-3.4deg)}}@keyframes bn{0%{transform:none}15%{transform:translateY(-14px)}35%{transform:translateY(8px)}55%{transform:translateY(-5px)}75%{transform:translateY(2px)}100%{transform:none}}
+.tl{display:flex;justify-content:space-between;position:relative;margin-top:22px}.tl:before{content:"";position:absolute;left:8%;right:8%;top:6px;height:2px;background:var(--c,var(--or))}.tl span{position:relative;text-align:center;font-size:13px;color:var(--mu);flex:1}.tl span:before{content:"";display:block;width:14px;height:14px;border-radius:50%;margin:0 auto 8px;background:var(--c,var(--or));box-shadow:0 0 14px var(--c,var(--or))}
+.bn{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.bn .card:first-child{grid-row:span 2}
+.tb{display:flex;gap:8px;margin-bottom:18px}.tb button{border:1px solid var(--ln);background:var(--s2);color:var(--mu);border-radius:99px;padding:8px 18px;font:500 14px Inter;cursor:pointer}.tb button[aria-selected=true]{background:var(--or);color:#160a03;border-color:var(--or)}.tp[hidden]{display:none}
+.kb{display:grid;grid-template-columns:repeat(3,52px);gap:7px;margin:0 0 16px}kbd{display:flex;align-items:center;justify-content:center;height:52px;border-radius:11px;background:var(--s2);border:1px solid #3a3d44;border-bottom-width:4px;font:400 24px var(--sf)}kbd.h{border-color:var(--or);color:var(--or)}.kb kbd:first-child{grid-column:2}
+table{border-collapse:collapse;font-size:14px;width:100%}td{padding:6px 0;border-top:1px solid var(--ln)}td:first-child{color:var(--or);width:40%;white-space:nowrap}
+.dm svg{width:100%;height:auto;display:block;background:var(--s2);border-radius:14px}input[type=range]{width:100%;accent-color:var(--or)}.dm label{display:flex;justify-content:space-between;margin:12px 0 6px;font-size:14px}
+.cl{list-style:none;margin:0;padding:0}.cl li{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--ln);font-size:14.5px}.cl i{width:12px;height:12px;border-radius:4px;background:var(--c)}.cl span{color:var(--mu);margin-left:auto}
+.cc{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.ctl label{display:flex;justify-content:space-between;margin:16px 0 6px;font-size:15px}.ctl output{font-weight:600;color:var(--or)}
+#ak{width:100%;height:auto;background:var(--s1);border:1px solid var(--ln);border-radius:22px}
+.pr{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}.pr .sl{display:flex;flex-direction:column}.pr h3{margin-bottom:10px}.pr ol{padding-left:20px;margin:0 0 20px}.pr .card ol{color:var(--mu)}
+.pr .sl a.b1{background:#160a03;color:#fff;box-shadow:0 6px 0 #000;align-self:flex-start;margin-top:auto}
+details{border-top:1px solid var(--ln);padding:20px 0}details:last-child{border-bottom:1px solid var(--ln)}summary{cursor:pointer;font:400 26px var(--sf);list-style:none;display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--or);transition:transform .3s}details[open] summary:after{transform:rotate(45deg)}details p{color:var(--mu);margin:12px 0 0;max-width:62ch}
+.end{text-align:center;padding-bottom:60px}.end h2{max-width:14ch;margin:0 auto 18px}.end .bt{justify-content:center;margin-top:20px}
+footer{border-top:1px solid var(--ln);background:var(--s1);padding:60px 5vw 0;overflow:hidden}.fgd{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+footer h4{margin:0 0 10px;font:600 13px Inter;color:var(--mu)}footer a{display:block;color:var(--tx);text-decoration:none;padding:3px 0;font-size:14.5px}footer a:hover{color:var(--or)}
+.fb{max-width:1200px;margin:40px auto 0;font-size:13px;color:var(--mu);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wm{position:relative;font:400 clamp(90px,21vw,300px)/.82 var(--sf);text-align:center;height:.7em;margin-top:30px;user-select:none;white-space:nowrap;overflow:hidden}.wm b{font-weight:400;position:absolute;inset:0}.wm b:first-child{color:#202226}.wm .f{color:var(--or);clip-path:inset(0 100% 0 0);transition:clip-path 2.2s cubic-bezier(.4,0,.2,1)}.wm.in .f{clip-path:inset(0 0 0 0)}
+@media(max-width:900px){header,.wb,.pl,.bn,.cc,.pr,.fg{grid-template-columns:1fr}.fgd{grid-template-columns:1fr 1fr}.fl{border-right:0;border-bottom:1px solid var(--ln)}header{padding-top:96px}.bn .card:first-child{grid-row:auto}
+ .rl a span{display:none}.rl li+li:before{width:12px;margin:0 5px}#mn{display:block}.isl{gap:12px;padding-left:14px}.cta{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.wd,.hp,.hb,.rv,.win{opacity:1;transform:none}.wm .f{clip-path:inset(0)}.sx s:after{width:106%}.nw{color:var(--or)}}
+
+/* ---- Lapse-style type and colour */
+:root{--bg:#0a0a0a;--s1:#111;--s2:#181818;--ln:#252525;--sf:'Inter Tight','Inter',system-ui,sans-serif;--vi:#a78bfa;--te:#5eead4;--co:#ff6a55;--mo:'JetBrains Mono',ui-monospace,monospace}
+body{position:relative;background:var(--bg)}
+body:before{content:"";position:absolute;inset:0 0 auto 0;height:1200px;pointer-events:none;background:radial-gradient(560px 400px at 50% 6%,rgba(245,121,42,.3),transparent 70%),radial-gradient(540px 540px at 6% 52%,rgba(94,234,212,.17),transparent 70%),radial-gradient(580px 540px at 96% 46%,rgba(167,139,250,.22),transparent 70%)}
+body:after{content:"";position:absolute;inset:0 0 auto 0;height:1000px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cpath d='M23 19v8M19 23h8' stroke='%23fff' stroke-opacity='.2' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");-webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 30%,#000,transparent 80%);mask-image:radial-gradient(ellipse 75% 70% at 50% 30%,#000,transparent 80%)}
+main,footer{position:relative;z-index:1}
+h1,h2,h3{font-weight:700;letter-spacing:-.045em;line-height:.96}
+h1{font-weight:800;font-size:clamp(48px,6.4vw,104px);letter-spacing:-.055em}
+h2{font-size:clamp(44px,6.2vw,92px);max-width:13ch;font-weight:800;letter-spacing:-.055em}
+h3{font-size:26px;letter-spacing:-.035em}
+em{font-style:normal}h2 em{color:var(--a,var(--or))}
+section{position:relative}
+#why{--a:var(--co)}#features{--a:var(--vi)}#calc{--a:var(--te)}#install{--a:var(--or)}#faq{--a:#4a90ff}
+#why:before,#features:before,#calc:before,#install:before{content:"";position:absolute;top:0;height:100%;width:55vw;z-index:-1;pointer-events:none}
+#why:before{left:-25vw;background:radial-gradient(closest-side,rgba(255,106,85,.13),transparent)}#features:before{right:-25vw;background:radial-gradient(closest-side,rgba(167,139,250,.14),transparent)}
+#calc:before{left:-25vw;background:radial-gradient(closest-side,rgba(94,234,212,.11),transparent)}#install:before{right:-25vw;background:radial-gradient(closest-side,rgba(245,121,42,.13),transparent)}
+.lg{font:700 22px var(--sf);letter-spacing:-.04em}
+.rl i{background:transparent;border:1.5px solid #5a5a5a;width:10px;height:10px}.rl .done i{background:var(--or);border-color:var(--or)}.rl .cur i{background:var(--or);border-color:var(--or)}
+.rl a{font-size:14px}.isl{background:rgba(14,14,14,.82)}
+.ey{font:500 12px var(--mo);letter-spacing:.04em;color:#ffb98a;border-color:rgba(245,121,42,.45);background:rgba(245,121,42,.08);display:inline-flex;align-items:center;gap:9px}.ey:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--or)}
+.nw{font-style:normal;background:linear-gradient(90deg,#ff8f3f,#ffc53d 55%,#7ee7c7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sx s:after{background:var(--co);height:.09em}
+.b1{background:linear-gradient(#ff8a3d,#f5792a)}
+.nb{display:flex;align-items:center;gap:10px;width:max-content;margin-bottom:24px;padding:5px 16px 5px 5px;border:1px solid #2a2a2a;border-radius:99px;background:rgba(255,255,255,.03);font:500 12px/1 var(--mo);letter-spacing:.12em;text-transform:uppercase;color:var(--tx);margin-right:0}
+.nb:before{content:attr(data-n);background:var(--a);color:#120a06;border-radius:99px;padding:5px 10px}.nb:after{content:attr(data-l)}
+.lead{font-size:19px}
+.win{background:#0f0f0f;box-shadow:0 -1px 0 rgba(245,121,42,.7),0 -30px 80px -30px rgba(245,121,42,.35),0 50px 100px -50px #000;border-radius:30px}
+.sts{font:500 12px var(--mo)}.sts.d:before{background:#c8f560}
+.run{background:#f5f5f4;color:#111}
+.st{border:1px solid color-mix(in srgb,var(--c) 45%,#222);border-left-width:1px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 15%,#101010),#101010 80%);border-radius:16px}
+.st small{font:500 11px var(--mo);letter-spacing:.06em}
+.sl b,.rs b{font-weight:800;letter-spacing:-.06em}.sl b{font-size:68px}
+.fg .sl:nth-child(2),.fg .sl.v{background:var(--vi);box-shadow:0 8px 0 #6a4fd0,0 24px 40px -18px rgba(167,139,250,.5)}
+.fg .sl:nth-child(3),.ctl .fg .sl:nth-child(2){background:var(--te);box-shadow:0 8px 0 #1f9d8a,0 24px 40px -18px rgba(94,234,212,.45)}
+.card,.dt{background:#111;border-color:#232323;border-radius:26px}
+.t-te{background:linear-gradient(160deg,rgba(94,234,212,.14),#111 58%);border-color:rgba(94,234,212,.25)}
+.t-vi{background:linear-gradient(160deg,rgba(167,139,250,.2),#111 62%);border-color:rgba(167,139,250,.3)}
+.t-or{background:linear-gradient(160deg,rgba(245,121,42,.16),#111 60%);border-color:rgba(245,121,42,.3)}
+.t-co{background:linear-gradient(160deg,rgba(255,106,85,.15),#111 60%);border-color:rgba(255,106,85,.28)}
+.c4{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;overflow:hidden}
+.tilt{width:230px;max-width:100%;border-radius:12px;transform:rotate(-3deg);border:1px solid #333;box-shadow:0 30px 50px -20px #000}
+.tb button[aria-selected=true]{background:var(--te);border-color:var(--te)}
+.sd{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:stretch}
+.chips{display:flex;flex-direction:column;gap:4px;margin:0;background:#111;border:1px solid #232323;border-radius:28px;padding:8px}
+.chips button{width:100%;justify-content:space-between;border:1px solid transparent;background:none;border-radius:20px;padding:26px 24px;font:600 21px var(--sf);letter-spacing:-.03em}
+.chips button:after{content:"";width:46px;height:6px;border-radius:9px;background:var(--c);opacity:.75}
+.chips button[aria-pressed=true]{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,#111),#111);border-color:color-mix(in srgb,var(--c) 55%,#222);box-shadow:none}
+.chips button i{display:none}
+.pl{display:flex;flex-direction:column;background:linear-gradient(135deg,color-mix(in srgb,var(--c,#4a90ff) 24%,#111),#111 62%);border:1px solid color-mix(in srgb,var(--c,#4a90ff) 45%,#222);border-radius:28px;padding:34px;transition:.4s}
+.pl:before{content:"The play";order:-2;width:max-content;font:500 12px var(--mo);letter-spacing:.1em;text-transform:uppercase;color:var(--c);border:1px solid var(--c);border-radius:99px;padding:6px 14px;margin-bottom:18px}
+.pl>div:nth-child(2){order:-1}.pl>.card{order:1;margin-top:20px;background:none;border:0;padding:0}.pl h3{font-size:clamp(34px,4vw,52px)}
+.tl:before{background:var(--c)}.tl span:before{background:var(--c);box-shadow:0 0 14px var(--c)}
+#ak{background:linear-gradient(160deg,rgba(94,234,212,.1),#111 60%);border-color:rgba(94,234,212,.22)}
+.ctl output{color:var(--te)}input[type=range]{accent-color:var(--te)}
+kbd,.wm,summary{font-family:var(--sf)}kbd{font-weight:700;font-size:21px}summary{font-weight:600;font-size:25px;letter-spacing:-.035em}
+.pr .sl h3{color:#120a06}
+.end h2 em{background:linear-gradient(90deg,#ff8f3f,#ffc53d 60%,#7ee7c7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm{font-weight:800;letter-spacing:-.06em}.wm b:first-child{color:#161616}.wm .f{background:linear-gradient(90deg,#f5792a,#ffc53d 55%,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:900px){.sd,.c4{grid-template-columns:1fr}.tilt{max-width:240px}}
+</style>
+</head>
+<body>
+<a class="sk" href="#main">Skip to content</a>
+<nav class="isl" id="isl" aria-label="Main">
+  <a class="lg" href="#top"><img src="images/drive-rig-icon.svg" alt="" width="24" height="24">Drive-Rig</a>
+  <ol class="rl" id="rl"><li><a href="#why"><i></i><span>Motion</span></a></li><li><a href="#features"><i></i><span>Features</span></a></li><li><a href="#calc"><i></i><span>Ackermann</span></a></li><li><a href="#install"><i></i><span>Install</span></a></li><li><a href="#faq"><i></i><span>FAQ</span></a></li></ol>
+  <a class="cta" data-r="/releases/latest" href="https://github.com/sanjaya3d">Download</a>
+  <button id="mn" aria-expanded="false" aria-controls="nm">Menu</button>
+  <div class="nm" id="nm"><a href="#why">Motion</a><a href="#features">Features</a><a href="#calc">Ackermann</a><a href="#install">Install</a><a href="#faq">FAQ</a><a data-r="/releases/latest" href="https://github.com/sanjaya3d">Download Drive-Rig</a></div>
+</nav>
+<main id="main">
+<header id="top">
+  <div>
+    <span class="ey">Vehicle rigging for Blender</span>
+    <h1 aria-label="Every vehicle rig, hand-built one click."><span class="wd" style="--i:0" aria-hidden="true">Every</span> <span class="wd" style="--i:1" aria-hidden="true">vehicle</span> <span class="wd" style="--i:2" aria-hidden="true">rig,</span> <span class="wd sx" style="--i:3" aria-hidden="true"><s>hand-built</s></span> <span class="wd nw" aria-hidden="true">one click.</span></h1>
+    <p class="hp">Drive-Rig builds the whole rig from your body and four wheels: controllers, suspension, steering and brakes. Then you drive it with WASD or along a path.</p>
+    <div class="bt hb"><a class="b1" data-r="/releases/latest" href="https://github.com/sanjaya3d">Download Drive-Rig</a><a class="b2" href="#flow">Test the flow</a></div>
+  </div>
+  <div id="stage" aria-label="A 3D car with the Drive-Rig controllers. Drag to turn it."></div>
+</header>
+
+<section id="flow" style="padding-top:20px">
+ <div class="win" id="win">
+  <div class="wh"><span class="mu">Flows</span><b>/</b><b>Vehicle rig from four wheels</b><span style="flex:1"></span><span class="sts" id="sts">Ready</span><button class="run" id="run">Run test</button></div>
+  <div class="wb">
+   <div class="fl" id="fl">
+    <button class="st" style="--c:#4a90ff" data-i="0"><small>Trigger</small><b>Parts picked</b><span>Body, direction and four wheels</span></button><div class="lk"></div>
+    <button class="st" style="--c:#ffb020" data-i="1"><small>Check</small><b>Sides checked</b><span>Left and Right, as the driver sees them</span></button><div class="lk"></div>
+    <button class="st" style="--c:#f5792a" data-i="2"><small>Build</small><b>Build Drive-Rig</b><span>One click, no manual setup</span></button><div class="lk"></div>
+    <div class="b2r"><button class="st" style="--c:#4dff5a" data-i="3"><small>Animate</small><b>Drive with WASD</b><span>Keyboard in the viewport</span></button><button class="st" style="--c:#4dff5a" data-i="4"><small>Animate</small><b>Follow a path</b><span>Curve and position bar</span></button></div><div class="lk"></div>
+    <button class="st" style="--c:#f0b400" data-i="5"><small>Output</small><b>Bake Motion</b><span>Wheel spin, steering, body dynamics</span></button>
+   </div>
+   <div class="pa">
+    <div class="fld"><span>Animate by</span><div class="sg" id="mode"><button aria-pressed="true" data-v="0">WASD</button><button aria-pressed="false" data-v="1">Follow Path</button></div></div>
+    <div class="fld"><span>Rear-wheel steering</span><button class="sw" id="rear" role="switch" aria-checked="false" aria-label="Rear-wheel steering"></button></div>
+    <div class="fld"><span>Include brakes</span><button class="sw" id="brk" role="switch" aria-checked="true" aria-label="Include brakes"></button></div>
+    <div class="sl"><span>Steered wheels</span><b id="n1">0</b></div>
+    <div class="rs"><div><b id="n2">0</b>Wheels rigged</div><div><b id="n3">0</b>Brake calipers</div><div><b id="n4">0</b>Controller colours</div></div>
+    <div class="dt" id="dt" aria-live="polite"></div>
+    <p class="mu" style="font-size:13px;margin:0">Change a setting and the figures follow. Select a step to see what it does.</p>
+   </div>
+  </div>
+ </div>
+ <div class="tk" aria-hidden="true"><div class="tr" id="tr"></div></div>
+</section>
+
+<section class="fg rv" style="padding-top:10px;padding-bottom:30px"><div class="sl"><b>6</b><span>controller colours, outside the car</span></div><div class="sl"><b>2</b><span>animation modes: WASD and Follow Path</span></div><div class="sl"><b>4.2+</b><span>Blender version, free and open source</span></div></section>
+
+<section id="why">
+ <h2 class="rv"><span class="nb" aria-hidden="true" data-n="01" data-l="Motion"></span>A rig is a response, <em>not a keyframe.</em></h2>
+ <p class="lead rv">Body dynamics turn your Root animation into the weight shifts a real car shows. Pick one to see the play.</p>
+ <div class="sd rv"><div class="chips" id="chips"><button aria-pressed="true" data-m="dive" style="--c:#4a90ff"><i></i>Brake dive</button><button aria-pressed="false" data-m="squat" style="--c:#ffb020"><i></i>Acceleration squat</button><button aria-pressed="false" data-m="bounce" style="--c:#4dff5a"><i></i>Spring bounce</button></div>
+ <div class="pl" id="pl" data-m="dive">
+  <div class="card" id="car"><svg viewBox="0 0 420 170" role="img" aria-label="A car body moving on its suspension"><line x1="10" y1="152" x2="410" y2="152" stroke="#2a2d32" stroke-width="2"/><g id="bd"><rect x="60" y="66" width="300" height="42" rx="15" fill="#d8602f" stroke="#7d3318" stroke-width="2"/><rect x="140" y="36" width="140" height="40" rx="13" fill="#15171c"/></g><g stroke="#f0b400" stroke-width="3" fill="none"><path d="M120 108v14M300 108v14"/></g><circle cx="120" cy="128" r="24" fill="#101114" stroke="#4a4d55" stroke-width="3"/><circle cx="300" cy="128" r="24" fill="#101114" stroke="#4a4d55" stroke-width="3"/></svg><div class="tl" id="tl"></div></div>
+  <div><h3 id="mt"></h3><p class="mu" id="mp" style="margin-top:12px"></p><p class="mu" style="font-size:14px">Cornering roll works the same way. Dynamics and springs are baked from your Root animation, not a live physics simulation.</p></div>
+ </div></div>
+</section>
+
+<section id="features">
+ <h2 class="rv"><span class="nb" aria-hidden="true" data-n="02" data-l="Features"></span>One click to build. <em>Full control after.</em></h2>
+ <p class="lead rv">Everything is standard Blender bones, constraints and drivers, so a finished rig keeps working where Drive-Rig is not installed.</p>
+ <div class="bn rv">
+  <div class="card t-te"><h3>Two ways to animate</h3><p class="mu">Pick the mode in the Animation tab.</p>
+   <div class="tb" role="tablist"><button role="tab" id="ta" aria-selected="true" aria-controls="pa1">WASD</button><button role="tab" id="tb2" aria-selected="false" aria-controls="pa2">Follow Path</button></div>
+   <div class="tp" role="tabpanel" id="pa1" aria-labelledby="ta"><div class="kb" aria-hidden="true"><kbd class="h">W</kbd><kbd>A</kbd><kbd>S</kbd><kbd class="h">D</kbd></div>
+    <table><tr><td>W / S</td><td>Gas, brake and reverse</td></tr><tr><td>A / D</td><td>Steer</td></tr><tr><td>Space, Shift</td><td>Handbrake, boost</td></tr><tr><td>Esc, Right-click</td><td>Keep the drive, discard it</td></tr></table></div>
+   <div class="tp dm" role="tabpanel" id="pa2" aria-labelledby="tb2" hidden><svg viewBox="0 0 400 170" role="img" aria-label="A car on a curve that moves as the bar below is dragged"><path id="route" d="M14 132 C92 8 168 8 214 84 S334 158 386 40" fill="none" stroke="#f5792a" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/><g id="dot"><rect x="-17" y="-9" width="34" height="18" fill="#ffb020"/><rect x="-5" y="-6" width="13" height="12" fill="#0b0c0d"/></g></svg><label for="pos">Position on Path <output id="val">0.360</output></label><input id="pos" type="range" min="0" max="1" step="0.001" value="0.36"><p class="mu" style="font-size:13px;margin:8px 0 0">Drag it. At 0 the car is back at the start.</p></div>
+  </div>
+  <div class="card t-vi"><h3>Controllers you can always see</h3><ul class="cl"><li style="--c:#4a90ff"><i></i>Root<span>move the car</span></li><li style="--c:#f0b400"><i></i>SteerCtrl<span>steer</span></li><li style="--c:#4dff5a"><i></i>Wheel arrows<span>spin</span></li><li style="--c:#f0b400"><i></i>Springs<span>suspension</span></li><li style="--c:#ff8c1a"><i></i>Ground brackets<span>contact</span></li><li style="--c:#4dff5a"><i></i>Body<span>lean</span></li></ul></div>
+  <div class="card t-or"><h3>Brakes that ride along</h3><p class="mu" style="margin:0">Optional calipers steer with the wheel and follow the suspension, but never spin. Wrong sides are flagged in red before you build.</p></div>
+  <div class="card t-co c4"><div><h3>Set up in one panel</h3><p class="mu" style="margin:10px 0 0;max-width:44ch">Max steering, rear-wheel steering, the ground mesh and Build Drive-Rig, together in the Blender sidebar.</p></div><img class="tilt" src="images/panel-vehicle.png" width="232" height="190" loading="lazy" alt="The Vehicle section of the Drive-Rig panel with Max Steering, Rear-Wheel Steering, Ground and Build Drive-Rig"></div>
+ </div>
+</section>
+
+<section id="calc">
+ <h2 class="rv"><span class="nb" aria-hidden="true" data-n="03" data-l="Ackermann"></span>Ackermann, <em>worked out.</em></h2>
+ <p class="lead rv">Move the sliders to see how the inner and outer wheels turn around one centre.</p>
+ <div class="cc rv">
+  <div class="ctl">
+   <label for="wb2">Wheelbase <output id="o1">2.9 m</output></label><input id="wb2" type="range" min="1.5" max="5" step="0.1" value="2.9">
+   <label for="tw">Track width <output id="o2">1.6 m</output></label><input id="tw" type="range" min="1" max="2.4" step="0.05" value="1.6">
+   <label for="sa">Steering angle <output id="o3">30 deg</output></label><input id="sa" type="range" min="5" max="45" step="1" value="30">
+   <div class="fg" style="grid-template-columns:1fr 1fr;margin-top:24px"><div class="sl"><span>Inner wheel</span><b id="ri">0</b></div><div class="sl"><span>Outer wheel</span><b id="ro">0</b></div></div>
+   <p class="mu" style="font-size:13.5px;margin-top:18px">Standard Ackermann geometry for the numbers you choose. The turn radius is measured at the middle of the rear axle. In Drive-Rig the Ackermann slider blends from parallel steering (0) to full Ackermann (1).</p>
+   <p style="font-size:15px">Turning radius <b id="rr" style="color:var(--or)">0 m</b></p>
+  </div>
+  <svg id="ak" viewBox="0 0 420 300" role="img" aria-label="Top view of the car with its four wheels pointing around one turn centre">
+   <g stroke="#f5792a" stroke-dasharray="5 4" fill="none" id="ln"></g><rect id="bo" fill="#1c1e22" stroke="#3a3d44" stroke-width="2" rx="14"/>
+   <g fill="#101114" stroke="#8c9199" stroke-width="2"><rect id="w1" width="14" height="34" rx="4"/><rect id="w2" width="14" height="34" rx="4"/><rect id="w3" width="14" height="34" rx="4"/><rect id="w4" width="14" height="34" rx="4"/></g><circle id="tc" r="6" fill="#ffb020"/>
+  </svg>
+ </div>
+</section>
+
+<section id="install">
+ <h2 class="rv"><span class="nb" aria-hidden="true" data-n="04" data-l="Install"></span>Free, <em>from the first click.</em></h2>
+ <p class="lead rv">Needs Blender 4.2 or newer. GPL-3.0-or-later, no account, nothing to buy.</p>
+ <div class="pr rv">
+  <div class="sl"><h3>Blender Extensions</h3><ol><li>Open Edit &gt; Preferences &gt; Get Extensions.</li><li>Search for Drive-Rig.</li><li>Click Install.</li></ol><a class="b1" href="https://extensions.blender.org/author/6549/">Blender Extensions</a></div>
+  <div class="card" style="display:flex;flex-direction:column"><h3>Manual installation</h3><ol><li>Download the release ZIP. Do not unzip it.</li><li>Open Preferences, then Get Extensions.</li><li>Choose Install from Disk and pick the ZIP.</li></ol><a class="b1" style="align-self:flex-start;margin-top:auto" data-r="/releases/latest" href="https://github.com/sanjaya3d">Download Drive-Rig</a></div>
+ </div>
+</section>
+
+<section id="faq">
+ <h2 class="rv"><span class="nb" aria-hidden="true" data-n="05" data-l="FAQ"></span>Before you <em>rig your car.</em></h2>
+ <div class="rv" style="margin-top:36px">
+  <details><summary>Does the rig work without Drive-Rig installed?</summary><p>Yes. The rig is made only of standard Blender bones, constraints and drivers, so it keeps working in files where Drive-Rig is not installed.</p></details>
+  <details><summary>How many wheels does it support?</summary><p>Four. More axles for trucks and buses are on the roadmap.</p></details>
+  <details><summary>How should I model the car?</summary><p>One object for the body (and an optional collection of extra parts), and one separate mesh per wheel with tyre and rim joined. Wheels should be upright and roughly round. Their origins can be anywhere.</p></details>
+  <details><summary>Is the body motion a physics simulation?</summary><p>No. Dynamics and springs are a filtered response baked from your Root animation, so they are repeatable and easy to edit.</p></details>
+  <details><summary>Which Blender version do I need?</summary><p>Blender 4.2 or newer.</p></details>
+  <details><summary>Is it really free?</summary><p>Yes. Drive-Rig is free and open source under the GPL-3.0-or-later license.</p></details>
+ </div>
+</section>
+
+<section class="end rv"><h2>Build the rig once. <em>Focus on the animation.</em></h2><div class="bt"><a class="b1" data-r="/releases/latest" href="https://github.com/sanjaya3d">Download Drive-Rig</a><a class="b2" data-r="/blob/main/docs/MANUAL.md" href="https://github.com/sanjaya3d">Read the documentation</a></div></section>
+</main>
+
+<footer>
+ <div class="fgd">
+  <div><a class="lg" href="#top" style="padding:0"><img src="images/drive-rig-icon.svg" alt="" width="24" height="24">Drive-Rig</a><p class="mu" style="margin-top:12px;max-width:32ch;font-size:14px">Constraint-based vehicle rigs with suspension and body dynamics, for Blender.</p></div>
+  <div><h4>Product</h4><a href="#why">Motion</a><a href="#features">Features</a><a href="#calc">Ackermann</a><a href="#install">Install</a><a href="#faq">FAQ</a></div>
+  <div><h4>Try it</h4><a href="#flow">Run the test</a><a href="#flow">Switch the animation mode</a><a href="#why">Pick a motion</a><a href="#calc">Move the sliders</a></div>
+  <div><h4>Project</h4><a data-r="" href="https://github.com/sanjaya3d">Source code</a><a data-r="/blob/main/docs/MANUAL.md" href="https://github.com/sanjaya3d">Documentation</a><a data-r="/issues" href="https://github.com/sanjaya3d">Report an issue</a><a href="https://sanjaya3d.github.io/portfolio/">Made by SANJAYA3D</a><a href="https://ko-fi.com/F7W62AV7HB">Support on Ko-fi</a><a href="https://github.com/sanjaya3d/Mat-Baker">Mat-Baker</a><a href="https://github.com/sanjaya3d/LIPI">LIPI</a></div>
+ </div>
+ <div class="fb"><span>Free and open source, GPL-3.0-or-later. Version 1.5.0.</span><span>Designed and developed by SANJAYA3D</span></div>
+ <div class="wm" id="wm" aria-hidden="true"><b>Drive-Rig</b><b class="f">Drive-Rig</b></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const REPO='https://github.com/sanjaya3d/drive-rig';   // change this if your repository has another name
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('[data-r]').forEach(a=>a.href=REPO+a.dataset.r);
+
+/* island: menu and the reading line */
+(()=>{const b=$('#mn'),m=$('#nm');b.onclick=()=>{const o=m.classList.toggle('o');b.setAttribute('aria-expanded',o)};m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.classList.remove('o');b.setAttribute('aria-expanded',false)});
+const ids=['why','features','calc','install','faq'],lis=$$('#rl li');
+const upd=()=>{let c=-1;ids.forEach((id,i)=>{if($('#'+id).getBoundingClientRect().top<innerHeight*.45)c=i});lis.forEach((l,i)=>{l.classList.toggle('done',i<c);l.classList.toggle('cur',i===c)})};
+addEventListener('scroll',upd,{passive:true});upd()})();
+
+/* reveal */
+(()=>{if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+$$('.rv,#wm').forEach(e=>io.observe(e))})();
+
+/* ticker */
+(()=>{const t=['Wheel rotation','Ackermann steering','Rear-wheel steering','Brakes','Independent suspension','Body dynamics','Follow Path','WASD driving','Colour-coded controllers','Update Rig'];
+const h=t.map(x=>`<span><b>+</b>${x}</span>`).join('');$('#tr').innerHTML=h+h})();
+
+/* the flow */
+(()=>{const S=[
+{t:'Parts picked',x:'Body, the direction it faces and the four wheels. Brakes and a ground mesh are optional.'},
+{t:'Sides checked',x:'Setup flags a tyre on the wrong side, a wrong forward axis, duplicate objects and misplaced brakes in red before you build.'},
+{t:'Build Drive-Rig',x:'Bones, colour-coded controllers, constraints and drivers are made from your own meshes. Wheel radius is measured for you.'},
+{t:'Drive with WASD',x:'Gas, brake, steer, handbrake and boost. With Record Animation on, the drive becomes keyframes.'},
+{t:'Follow a path',x:'Pick a curve and the car drives it with automatic steering, or drag the Position on Path bar to move it live.'},
+{t:'Bake Motion',x:'Turns the Root animation into wheel spin, steering and body dynamics keyframes.'}];
+const st=$$('.st'),lk=$$('.lk'),sts=$('#sts'),mode=$$('#mode button'),rear=$('#rear'),brk=$('#brk');let m=0,busy=false,sel=2;
+const vals=()=>({n1:rear.getAttribute('aria-checked')==='true'?4:2,n2:4,n3:brk.getAttribute('aria-checked')==='true'?4:0,n4:6});
+const cnt=(id,to)=>{const e=$('#'+id),f=+e.textContent,t0=performance.now();const g=n=>{const k=Math.min(1,(n-t0)/600);e.textContent=Math.round(f+(to-f)*k);if(k<1)requestAnimationFrame(g)};requestAnimationFrame(g)};
+const show=()=>{const v=vals();Object.keys(v).forEach(k=>cnt(k,v[k]))};
+const detail=i=>{sel=i;st.forEach((s,j)=>s.classList.toggle('sel',j===i));$('#dt').innerHTML=`<small>Selected step</small><h3>${S[i].t}</h3><p>${S[i].x}</p>`};
+const branch=()=>{st[3].classList.toggle('off',m!==0);st[4].classList.toggle('off',m!==1)};
+const clear=()=>{st.forEach(s=>s.classList.remove('lit'));lk.forEach(l=>l.classList.remove('on'))};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const run=async()=>{if(busy)return;busy=true;clear();['n1','n2','n3','n4'].forEach(k=>$('#'+k).textContent=0);sts.textContent='Running';sts.className='sts r';
+ const seq=[0,1,2,m?4:3,5];for(let k=0;k<seq.length;k++){st[seq[k]].classList.add('lit');if(k>0){const li=seq[k]===5?3:Math.min(seq[k],3)-0;lk[Math.min(k-1,3)].classList.add('on')}await wait(520)}
+ show();sts.textContent='Done: 4 wheels rigged';sts.className='sts d';busy=false};
+st.forEach((s,i)=>s.onclick=()=>detail(i));$('#run').onclick=run;
+mode.forEach(b=>b.onclick=()=>{m=+b.dataset.v;mode.forEach(x=>x.setAttribute('aria-pressed',x===b));branch();if(!busy&&sts.className==='sts d')run()});
+[rear,brk].forEach(b=>b.onclick=()=>{b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true');if(!busy&&sts.className==='sts d')show()});
+branch();detail(2);
+const win=$('#win');const go=()=>{win.classList.add('up');setTimeout(run,1300)};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){win.classList.add('up');run()}else setTimeout(go,2600)})();
+
+/* motion plays */
+(()=>{const M={dive:{c:'#4a90ff',t:'Brake dive',p:'When you brake, weight shifts forward and the nose dips. The springs then settle the body back.',l:['Brake','Nose dips','Settles']},
+squat:{c:'#ffb020',t:'Acceleration squat',p:'When you accelerate, weight shifts backward and the tail sinks before the body levels out.',l:['Gas','Tail sinks','Levels out']},
+bounce:{c:'#4dff5a',t:'Spring bounce',p:'Hit a bump and the body overshoots, rebounds and settles, the way a sprung body does.',l:['Bump','Rebounds','Settles']}};
+const bs=$$('#chips button'),pl=$('#pl');const set=k=>{const o=M[k];pl.dataset.m=k;pl.style.setProperty('--c',o.c);$('#mt').textContent=o.t;$('#mp').textContent=o.p;$('#tl').innerHTML=o.l.map(x=>`<span>${x}</span>`).join('');bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k))};
+bs.forEach(b=>b.onclick=()=>set(b.dataset.m));set('dive')})();
+
+/* tabs and the Follow Path demo */
+(()=>{const ts=$$('[role=tab]'),ps=$$('[role=tabpanel]');const go=t=>{ts.forEach(x=>x.setAttribute('aria-selected',x===t));ps.forEach(p=>p.hidden=p.id!==t.getAttribute('aria-controls'));dispatchEvent(new Event('tabshow'))};
+ts.forEach((t,i)=>{t.onclick=()=>go(t);t.onkeydown=e=>{const n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n){const x=ts[(i+n+ts.length)%ts.length];x.focus();go(x)}}});
+const p=$('#route'),d=$('#dot'),v=$('#pos'),o=$('#val'),n=p.getTotalLength();
+const place=()=>{const t=+v.value*n,a=p.getPointAtLength(t),b=p.getPointAtLength(Math.min(n,t+2)),c=p.getPointAtLength(Math.max(0,t-2));d.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y-c.y,b.x-c.x)*180/Math.PI})`);o.textContent=(+v.value).toFixed(3)};
+v.oninput=place;addEventListener('tabshow',place);place()})();
+
+/* Ackermann sizer */
+(()=>{const W=$('#wb2'),T=$('#tw'),A=$('#sa');const R=x=>x*Math.PI/180;
+const draw=()=>{const L=+W.value,Tw=+T.value,a=+A.value;$('#o1').textContent=L.toFixed(1)+' m';$('#o2').textContent=Tw.toFixed(2)+' m';$('#o3').textContent=a+' deg';
+const r=L/Math.tan(R(a)),di=Math.atan(L/(r-Tw/2)),dout=Math.atan(L/(r+Tw/2));
+$('#ri').textContent=(di*180/Math.PI).toFixed(1)+'\u00b0';$('#ro').textContent=(dout*180/Math.PI).toFixed(1)+'\u00b0';$('#rr').textContent=r.toFixed(1)+' m';
+const k=46,cx=250,ry=250,fy=ry-L*k,xl=cx-Tw*k/2,xr=cx+Tw*k/2,tcx=cx-r*k;
+const set=(id,x,y,deg)=>{const e=$('#'+id);e.setAttribute('x',x-7);e.setAttribute('y',y-17);e.setAttribute('transform',`rotate(${deg} ${x} ${y})`)};
+set('w1',xl,fy,-di*180/Math.PI);set('w2',xr,fy,-dout*180/Math.PI);set('w3',xl,ry,0);set('w4',xr,ry,0);
+const bo=$('#bo');bo.setAttribute('x',xl-18);bo.setAttribute('y',fy-30);bo.setAttribute('width',Tw*k+36);bo.setAttribute('height',L*k+60);
+$('#tc').setAttribute('cx',tcx);$('#tc').setAttribute('cy',ry);
+$('#ln').innerHTML=[[xl,fy],[xr,fy],[xl,ry],[xr,ry]].map(p=>`<path d="M${p[0]} ${p[1]}L${tcx} ${ry}"/>`).join('')};
+[W,T,A].forEach(e=>e.oninput=draw);draw()})();
+
+/* 3D hero (unchanged) */
+(()=>{const st=document.getElementById('stage');
+try{
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));st.appendChild(r.domElement);
+const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,.1,100);cam.position.set(6.8,4.8,7.8);cam.lookAt(0,.7,0);
+s.add(new THREE.AmbientLight(0xffffff,.7));const L=new THREE.DirectionalLight(0xffffff,.9);L.position.set(5,9,4);s.add(L);
+const gL=new THREE.GridHelper(24,24,0xcfd1d5,0xdcdee1),gD=new THREE.GridHelper(24,24,0x3a3d44,0x25282e);s.add(gL,gD);s.fog=new THREE.Fog(0xf1f1f2,13,30);
+const glow=new THREE.Mesh(new THREE.CircleGeometry(4.4,64),new THREE.MeshBasicMaterial({color:0x4a90ff,transparent:true,opacity:.09}));glow.rotation.x=-Math.PI/2;glow.position.y=.01;s.add(glow);
+const car=new THREE.Group();s.add(car);
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.55}),B=c=>new THREE.MeshBasicMaterial({color:c});
+const add=(g,m,x,y,z,p)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);(p||car).add(o);return o};
+const body=new THREE.Group();car.add(body);
+add(new THREE.BoxGeometry(1.9,.55,4.5),M(0xd8602f),0,.78,0,body);
+add(new THREE.BoxGeometry(1.45,.5,2.1),M(0x15171c),0,1.3,-.2,body);
+const swg=new THREE.Group();swg.position.set(0,2.15,-.2);swg.rotation.x=-1.2;body.add(swg);
+const sw=new THREE.Group();swg.add(sw);
+sw.add(new THREE.Mesh(new THREE.TorusGeometry(.4,.045,8,36),B(0xf0b400)));
+add(new THREE.BoxGeometry(.8,.05,.05),B(0xf0b400),0,0,0,sw);add(new THREE.BoxGeometry(.05,.4,.05),B(0xf0b400),0,-.2,0,sw);
+const pts=[[-1.6,-2.7],[0,-2.9],[1.6,-2.7],[1.8,0],[1.6,2.7],[0,2.9],[-1.6,2.7],[-1.8,0]].map(p=>new THREE.Vector3(p[0],.04,p[1]));
+add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),160,.04,6,true),B(0x4a90ff),0,0,0);
+const hp=[];for(let i=0;i<=48;i++)hp.push(new THREE.Vector3(Math.cos(i*.9)*.1,i*.014,Math.sin(i*.9)*.1));
+const coil=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hp),160,.018,5);
+const fronts=[],spins=[];
+[[-1,1],[1,1],[-1,-1],[1,-1]].forEach(([sx,sz])=>{
+ const g=new THREE.Group();g.position.set(sx*.95,.35,sz*1.45);car.add(g);
+ const sp=new THREE.Group();g.add(sp);
+ const w=add(new THREE.CylinderGeometry(.35,.35,.28,24),M(0x101114),0,0,0,sp);w.rotation.z=Math.PI/2;
+ add(new THREE.BoxGeometry(.3,.1,.1),B(0xb8b8b8),0,.26,0,sp);
+ const ring=add(new THREE.TorusGeometry(.5,.03,8,36),B(0x4dff5a),sx*.28,0,0,g);ring.rotation.y=Math.PI/2;
+ add(coil,B(0xf0b400),sx*.45,.45,0,g);
+ spins.push(sp);if(sz>0)fronts.push(g)});
+let drag=false,px=0;
+st.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;st.style.cursor='grabbing'});
+addEventListener('pointerup',()=>{drag=false;st.style.cursor='grab'});
+addEventListener('pointermove',e=>{if(drag){car.rotation.y+=(e.clientX-px)*.01;px=e.clientX}});
+const fit=()=>{const w=st.clientWidth,h=st.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.zoom=.95;cam.updateProjectionMatrix()};
+addEventListener('resize',fit);fit();
+const th=()=>{const dk=document.documentElement.dataset.theme==='dark';gL.visible=!dk;gD.visible=dk;s.fog.color.set(dk?0x0a0a0a:0xf1f1f2)};th();addEventListener('themechange',()=>{th();r.render(s,cam)});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loop=t=>{t*=.001;th();
+ if(!still){if(!drag)car.rotation.y+=.004;spins.forEach(x=>x.rotation.x-=.05);
+  const k=Math.sin(t*.9)*.4;fronts.forEach(f=>f.rotation.y=k);sw.rotation.z=k*2.2;
+  body.position.y=Math.sin(t*2)*.025;body.rotation.x=Math.sin(t*1.3)*.012}
+ r.render(s,cam);if(!still)requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+}catch(e){st.innerHTML='<img src="images/banner.png" alt="Drive-Rig">'}
+})();
+</script>
+</body>
+</html>
