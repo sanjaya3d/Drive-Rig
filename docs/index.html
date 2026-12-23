@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Drive-Rig: every vehicle rig, one click</title>
+<title>Drive-Rig: rig every vehicle, one click</title>
 <meta name="description" content="Drive-Rig is a free, open-source Blender 4.2+ add-on that builds a complete vehicle rig from your body and four wheels: controllers, Ackermann steering, suspension, brakes, WASD driving and Follow Path.">
 <meta name="theme-color" content="#0e0f11">
-<meta property="og:title" content="Drive-Rig: every vehicle rig, one click"><meta property="og:description" content="A free, open-source Blender add-on for constraint-based vehicle rigs. Version 1.5.0."><meta property="og:type" content="website"><meta property="og:image" content="images/banner.png">
+<meta property="og:title" content="Drive-Rig: rig every vehicle, one click"><meta property="og:description" content="A free, open-source Blender add-on for constraint-based vehicle rigs. Version 1.5.0."><meta property="og:type" content="website"><meta property="og:image" content="https://sanjaya3d.github.io/Drive-Rig/images/banner.png"><meta property="og:url" content="https://sanjaya3d.github.io/Drive-Rig/"><link rel="canonical" href="https://sanjaya3d.github.io/Drive-Rig/">
 <link rel="icon" href="images/drive-rig-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -151,6 +151,30 @@ kbd,.wm,summary{font-family:var(--sf)}kbd{font-weight:700;font-size:21px}summary
 .end h2 em{background:linear-gradient(90deg,#ff8f3f,#ffc53d 60%,#7ee7c7);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wm{font-weight:800;letter-spacing:-.06em}.wm b:first-child{color:#161616}.wm .f{background:linear-gradient(90deg,#f5792a,#ffc53d 55%,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(max-width:900px){.sd,.c4{grid-template-columns:1fr}.tilt{max-width:240px}}
+
+/* ---- simple animated flow, car loop, demo video, more projects */
+[hidden]{display:none!important}
+.fw{display:flex;align-items:stretch}
+.fs{flex:1;border:1px solid color-mix(in srgb,var(--c) 40%,#222);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 12%,#101010),#101010 80%);border-radius:22px;padding:22px;opacity:.5;transition:box-shadow .5s,background .5s,transform .5s,opacity .5s}
+.fs small{display:block;color:var(--c);font:500 11px var(--mo);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}.fs b{display:block;font:700 22px var(--sf);letter-spacing:-.035em;margin-bottom:4px}.fs span{color:var(--mu);font-size:14px}
+.fs.lit{opacity:1;transform:translateY(-4px);box-shadow:0 0 0 1px var(--c),0 0 42px -10px var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 24%,#101010),#101010 85%)}
+.fk{flex:0 0 44px;align-self:center;height:3px;background:#2a2a2a;position:relative;overflow:hidden;border-radius:3px}.fk:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f5792a,#ffc53d);transform:translateX(-101%)}.fk.on:after{transform:none;transition:transform .8s}
+.fres{display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:28px auto 0;padding:10px 20px;border:1px solid #2a2a2a;border-radius:99px;background:#111;opacity:.3;transition:.5s;font-size:14px}.fres i{width:9px;height:9px;border-radius:50%;background:#555}.fres.on{opacity:1;border-color:rgba(200,245,96,.5);box-shadow:0 0 30px -8px #c8f560}.fres.on i{background:#c8f560}.fres span{color:var(--mu)}
+#bd{transform-origin:210px 116px}.w{transform-box:view-box;animation:rot 1.2s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.vd{max-width:1000px;margin:auto;aspect-ratio:16/9;border-radius:28px;overflow:hidden;border:1px solid #2a2a2a;box-shadow:0 0 0 1px rgba(245,121,42,.3),0 50px 100px -50px rgba(245,121,42,.45);position:relative;background:#111}
+.vp{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative}.vp img{width:100%;height:100%;object-fit:cover;border-radius:0;border:0}.vp:focus-visible{outline:3px solid var(--or)}
+.pb{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;background:var(--or);box-shadow:0 10px 40px rgba(245,121,42,.6)}.pb:after{content:"";position:absolute;left:34px;top:26px;border-left:26px solid #160a03;border-top:16px solid transparent;border-bottom:16px solid transparent}.vd iframe{width:100%;height:100%;border:0}
+.mh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}.mh h2{margin:0}
+.sup{font:500 13px var(--mo);border:1px solid #333;border-radius:99px;padding:8px 16px;color:var(--tx);text-decoration:none;background:#151515;transition:.2s}.sup:hover{border-color:var(--or);color:var(--or)}
+.pj{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pc{background:#111;border:1px solid #232323;border-radius:26px;overflow:hidden;display:flex;flex-direction:column}.pc>img{width:100%;height:auto;display:block;border:0;border-bottom:1px solid #232323;border-radius:0}
+.pc.m{background:linear-gradient(160deg,rgba(167,139,250,.16),#111 55%);border-color:rgba(167,139,250,.28)}.pc.l{background:linear-gradient(160deg,rgba(94,234,212,.13),#111 55%);border-color:rgba(94,234,212,.25)}
+.pb2{padding:26px;display:flex;flex-direction:column;gap:12px;flex:1}.pb2 p{margin:0}.pb2 .bt{margin-top:auto;padding-top:8px}
+.ph{display:flex;align-items:center;gap:14px}.ph img{width:54px;height:54px;border-radius:12px}.ph h3{margin:0}.ph small{display:block;color:var(--mu)}.ph .ck{margin-left:auto;font:500 12px var(--mo);color:#ffb98a;border:1px solid rgba(245,121,42,.45);border-radius:99px;padding:5px 12px;white-space:nowrap}
+.pf{font-size:14px;color:var(--mu)}.pf a{color:var(--tx);margin-right:14px;text-decoration:none;border-bottom:2px solid #5a3c26}.pf a:hover{border-color:var(--or)}
+.pg2{display:flex;flex-wrap:wrap;gap:8px}.pg2 span{background:#1a1a1a;border-radius:99px;padding:4px 12px;font-size:13px}
+@media(max-width:900px){.fw{flex-direction:column}.fk{flex:0 0 26px;width:3px;height:26px}.fk:after{background:linear-gradient(#f5792a,#ffc53d);transform:translateY(-101%)}.fk.on:after{transform:none}.pj{grid-template-columns:1fr}.ph .ck{display:none}}
+@media(prefers-reduced-motion:reduce){.w{animation:none}.fs{opacity:1}}
 </style>
 </head>
 <body>
@@ -158,45 +182,33 @@ kbd,.wm,summary{font-family:var(--sf)}kbd{font-weight:700;font-size:21px}summary
 <nav class="isl" id="isl" aria-label="Main">
   <a class="lg" href="#top"><img src="images/drive-rig-icon.svg" alt="" width="24" height="24">Drive-Rig</a>
   <ol class="rl" id="rl"><li><a href="#why"><i></i><span>Motion</span></a></li><li><a href="#features"><i></i><span>Features</span></a></li><li><a href="#calc"><i></i><span>Ackermann</span></a></li><li><a href="#install"><i></i><span>Install</span></a></li><li><a href="#faq"><i></i><span>FAQ</span></a></li></ol>
-  <a class="cta" data-r="/releases/latest" href="https://github.com/sanjaya3d">Download</a>
+  <a class="cta" href="https://extensions.blender.org/author/6549/">Download</a>
   <button id="mn" aria-expanded="false" aria-controls="nm">Menu</button>
-  <div class="nm" id="nm"><a href="#why">Motion</a><a href="#features">Features</a><a href="#calc">Ackermann</a><a href="#install">Install</a><a href="#faq">FAQ</a><a data-r="/releases/latest" href="https://github.com/sanjaya3d">Download Drive-Rig</a></div>
+  <div class="nm" id="nm"><a href="#why">Motion</a><a href="#features">Features</a><a href="#calc">Ackermann</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="https://extensions.blender.org/author/6549/">Download Drive-Rig</a></div>
 </nav>
 <main id="main">
 <header id="top">
   <div>
     <span class="ey">Vehicle rigging for Blender</span>
-    <h1 aria-label="Every vehicle rig, hand-built one click."><span class="wd" style="--i:0" aria-hidden="true">Every</span> <span class="wd" style="--i:1" aria-hidden="true">vehicle</span> <span class="wd" style="--i:2" aria-hidden="true">rig,</span> <span class="wd sx" style="--i:3" aria-hidden="true"><s>hand-built</s></span> <span class="wd nw" aria-hidden="true">one click.</span></h1>
+    <h1 aria-label="Rig every vehicle, manually one click."><span class="wd" style="--i:0" aria-hidden="true">Rig</span> <span class="wd" style="--i:1" aria-hidden="true">every</span> <span class="wd" style="--i:2" aria-hidden="true">vehicle,</span> <span class="wd sx" style="--i:3" aria-hidden="true"><s>manually</s></span> <span class="wd nw" aria-hidden="true">one click.</span></h1>
     <p class="hp">Drive-Rig builds the whole rig from your body and four wheels: controllers, suspension, steering and brakes. Then you drive it with WASD or along a path.</p>
-    <div class="bt hb"><a class="b1" data-r="/releases/latest" href="https://github.com/sanjaya3d">Download Drive-Rig</a><a class="b2" href="#flow">Test the flow</a></div>
+    <div class="bt hb"><a class="b1" href="https://extensions.blender.org/author/6549/">Download Drive-Rig</a><a class="b2" href="#flow">See how it works</a><a class="b2" id="wd" href="#demo" hidden>Watch the demo</a></div>
   </div>
   <div id="stage" aria-label="A 3D car with the Drive-Rig controllers. Drag to turn it."></div>
 </header>
 
 <section id="flow" style="padding-top:20px">
- <div class="win" id="win">
-  <div class="wh"><span class="mu">Flows</span><b>/</b><b>Vehicle rig from four wheels</b><span style="flex:1"></span><span class="sts" id="sts">Ready</span><button class="run" id="run">Run test</button></div>
-  <div class="wb">
-   <div class="fl" id="fl">
-    <button class="st" style="--c:#4a90ff" data-i="0"><small>Trigger</small><b>Parts picked</b><span>Body, direction and four wheels</span></button><div class="lk"></div>
-    <button class="st" style="--c:#ffb020" data-i="1"><small>Check</small><b>Sides checked</b><span>Left and Right, as the driver sees them</span></button><div class="lk"></div>
-    <button class="st" style="--c:#f5792a" data-i="2"><small>Build</small><b>Build Drive-Rig</b><span>One click, no manual setup</span></button><div class="lk"></div>
-    <div class="b2r"><button class="st" style="--c:#4dff5a" data-i="3"><small>Animate</small><b>Drive with WASD</b><span>Keyboard in the viewport</span></button><button class="st" style="--c:#4dff5a" data-i="4"><small>Animate</small><b>Follow a path</b><span>Curve and position bar</span></button></div><div class="lk"></div>
-    <button class="st" style="--c:#f0b400" data-i="5"><small>Output</small><b>Bake Motion</b><span>Wheel spin, steering, body dynamics</span></button>
-   </div>
-   <div class="pa">
-    <div class="fld"><span>Animate by</span><div class="sg" id="mode"><button aria-pressed="true" data-v="0">WASD</button><button aria-pressed="false" data-v="1">Follow Path</button></div></div>
-    <div class="fld"><span>Rear-wheel steering</span><button class="sw" id="rear" role="switch" aria-checked="false" aria-label="Rear-wheel steering"></button></div>
-    <div class="fld"><span>Include brakes</span><button class="sw" id="brk" role="switch" aria-checked="true" aria-label="Include brakes"></button></div>
-    <div class="sl"><span>Steered wheels</span><b id="n1">0</b></div>
-    <div class="rs"><div><b id="n2">0</b>Wheels rigged</div><div><b id="n3">0</b>Brake calipers</div><div><b id="n4">0</b>Controller colours</div></div>
-    <div class="dt" id="dt" aria-live="polite"></div>
-    <p class="mu" style="font-size:13px;margin:0">Change a setting and the figures follow. Select a step to see what it does.</p>
-   </div>
-  </div>
+ <div class="fw rv" id="fw">
+  <div class="fs" style="--c:#4a90ff"><small>01 Pick</small><b>Parts picked</b><span>Body, direction and four wheels</span></div><div class="fk"></div>
+  <div class="fs" style="--c:#ffb020"><small>02 Check</small><b>Sides checked</b><span>A tyre on the wrong side shows in red</span></div><div class="fk"></div>
+  <div class="fs" style="--c:#f5792a"><small>03 Build</small><b>Build Drive-Rig</b><span>Controllers, constraints and drivers</span></div><div class="fk"></div>
+  <div class="fs" style="--c:#4dff5a"><small>04 Animate</small><b>WASD or Follow Path</b><span>Drive it, or send it along a curve</span></div>
  </div>
+ <div class="fres" id="fres"><i></i><b>Rig ready</b><span>4 wheels, 6 controller colours</span></div>
  <div class="tk" aria-hidden="true"><div class="tr" id="tr"></div></div>
 </section>
+
+<section id="demo" hidden style="padding-top:10px"><div class="vd rv"><button id="yt" class="vp" aria-label="Play the demo video"><img id="yti" alt="" loading="lazy"><span class="pb"></span></button></div></section>
 
 <section class="fg rv" style="padding-top:10px;padding-bottom:30px"><div class="sl"><b>6</b><span>controller colours, outside the car</span></div><div class="sl"><b>2</b><span>animation modes: WASD and Follow Path</span></div><div class="sl"><b>4.2+</b><span>Blender version, free and open source</span></div></section>
 
@@ -205,7 +217,14 @@ kbd,.wm,summary{font-family:var(--sf)}kbd{font-weight:700;font-size:21px}summary
  <p class="lead rv">Body dynamics turn your Root animation into the weight shifts a real car shows. Pick one to see the play.</p>
  <div class="sd rv"><div class="chips" id="chips"><button aria-pressed="true" data-m="dive" style="--c:#4a90ff"><i></i>Brake dive</button><button aria-pressed="false" data-m="squat" style="--c:#ffb020"><i></i>Acceleration squat</button><button aria-pressed="false" data-m="bounce" style="--c:#4dff5a"><i></i>Spring bounce</button></div>
  <div class="pl" id="pl" data-m="dive">
-  <div class="card" id="car"><svg viewBox="0 0 420 170" role="img" aria-label="A car body moving on its suspension"><line x1="10" y1="152" x2="410" y2="152" stroke="#2a2d32" stroke-width="2"/><g id="bd"><rect x="60" y="66" width="300" height="42" rx="15" fill="#d8602f" stroke="#7d3318" stroke-width="2"/><rect x="140" y="36" width="140" height="40" rx="13" fill="#15171c"/></g><g stroke="#f0b400" stroke-width="3" fill="none"><path d="M120 108v14M300 108v14"/></g><circle cx="120" cy="128" r="24" fill="#101114" stroke="#4a4d55" stroke-width="3"/><circle cx="300" cy="128" r="24" fill="#101114" stroke="#4a4d55" stroke-width="3"/></svg><div class="tl" id="tl"></div></div>
+  <div class="card" id="car"><svg viewBox="0 0 420 170" role="img" aria-label="A car whose body dives, squats and bounces on its suspension">
+<line x1="14" y1="142" x2="406" y2="142" stroke="#4a90ff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+<g id="bd"><path d="M40 110V94Q40 84 52 82L112 76Q134 38 174 36H262Q296 38 318 70L356 78Q380 82 380 98V110Z" fill="#d8602f" stroke="#7d3318" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M126 72Q142 46 176 46H209V72Z" fill="#15171c"/><path d="M220 72V46H260Q284 48 301 72Z" fill="#15171c"/><path d="M214 74V108" stroke="#7d3318" stroke-width="2"/><path d="M128 72H300" stroke="#b34a24" stroke-width="2" opacity=".6"/>
+<rect x="364" y="88" width="16" height="8" rx="3" fill="#ffd23f"/><rect x="40" y="88" width="9" height="8" rx="3" fill="#ff4d4d"/>
+<circle cx="112" cy="116" r="31" fill="#0b0b0c"/><circle cx="302" cy="116" r="31" fill="#0b0b0c"/></g>
+<g class="w" style="transform-origin:112px 116px"><circle cx="112" cy="116" r="25" fill="#101114" stroke="#4a4d55" stroke-width="3"/><circle cx="112" cy="116" r="13" fill="#2a2d33"/><path d="M112 104V128M100 116H124M103.5 107.5L120.5 124.5M120.5 107.5L103.5 124.5" stroke="#b8b8b8" stroke-width="2"/></g>
+<g class="w" style="transform-origin:302px 116px"><circle cx="302" cy="116" r="25" fill="#101114" stroke="#4a4d55" stroke-width="3"/><circle cx="302" cy="116" r="13" fill="#2a2d33"/><path d="M302 104V128M290 116H314M293.5 107.5L310.5 124.5M310.5 107.5L293.5 124.5" stroke="#b8b8b8" stroke-width="2"/></g></svg><div class="tl" id="tl"></div></div>
   <div><h3 id="mt"></h3><p class="mu" id="mp" style="margin-top:12px"></p><p class="mu" style="font-size:14px">Cornering roll works the same way. Dynamics and springs are baked from your Root animation, not a live physics simulation.</p></div>
  </div></div>
 </section>
@@ -250,7 +269,7 @@ kbd,.wm,summary{font-family:var(--sf)}kbd{font-weight:700;font-size:21px}summary
  <p class="lead rv">Needs Blender 4.2 or newer. GPL-3.0-or-later, no account, nothing to buy.</p>
  <div class="pr rv">
   <div class="sl"><h3>Blender Extensions</h3><ol><li>Open Edit &gt; Preferences &gt; Get Extensions.</li><li>Search for Drive-Rig.</li><li>Click Install.</li></ol><a class="b1" href="https://extensions.blender.org/author/6549/">Blender Extensions</a></div>
-  <div class="card" style="display:flex;flex-direction:column"><h3>Manual installation</h3><ol><li>Download the release ZIP. Do not unzip it.</li><li>Open Preferences, then Get Extensions.</li><li>Choose Install from Disk and pick the ZIP.</li></ol><a class="b1" style="align-self:flex-start;margin-top:auto" data-r="/releases/latest" href="https://github.com/sanjaya3d">Download Drive-Rig</a></div>
+  <div class="card" style="display:flex;flex-direction:column"><h3>Manual installation</h3><ol><li>Open the Blender Extensions page and download the ZIP. Do not unzip it.</li><li>Open Preferences, then Get Extensions.</li><li>Choose Install from Disk and pick the ZIP.</li></ol><a class="b1" style="align-self:flex-start;margin-top:auto" href="https://extensions.blender.org/author/6549/">Download Drive-Rig</a></div>
  </div>
 </section>
 
@@ -266,14 +285,29 @@ kbd,.wm,summary{font-family:var(--sf)}kbd{font-weight:700;font-size:21px}summary
  </div>
 </section>
 
-<section class="end rv"><h2>Build the rig once. <em>Focus on the animation.</em></h2><div class="bt"><a class="b1" data-r="/releases/latest" href="https://github.com/sanjaya3d">Download Drive-Rig</a><a class="b2" data-r="/blob/main/docs/MANUAL.md" href="https://github.com/sanjaya3d">Read the documentation</a></div></section>
+<section class="end rv"><h2>Build the rig once. <em>Focus on the animation.</em></h2><div class="bt"><a class="b1" href="https://extensions.blender.org/author/6549/">Download Drive-Rig</a><a class="b2" data-r="/blob/main/docs/MANUAL.md" href="https://github.com/sanjaya3d">Read the documentation</a></div></section>
+<section id="more" style="padding-top:30px;--a:var(--vi)">
+ <div class="mh rv"><div><span class="nb" aria-hidden="true" data-n="06" data-l="More tools"></span><h2>More from <em>SANJAYA3D.</em></h2></div><a class="sup" href="https://ko-fi.com/F7W62AV7HB">Support on Ko-fi</a></div>
+ <div class="pj rv">
+  <article class="pc m"><img src="images/mat-baker-preview.png" loading="lazy" alt="Mat-Baker panels and feature summary">
+   <div class="pb2"><div class="ph"><img src="images/mat-baker.png" alt="" width="54" height="54"><div><h3>Mat-Baker</h3><small>Blender 4.2+ add-on</small></div><span class="ck">5,000+ downloads</span></div>
+   <p class="mu">Bake procedural Blender materials into PBR texture packs in one click, with presets for Unreal, Unity, glTF and Godot, packed ORM and Mask maps, and batch export. Free and offline.</p>
+   <p class="pf">Featured on <a href="https://cgbox.jp/2026/11/10/news-addon-mat-baker/">CGbox &#8599;</a><a href="https://www.blendernation.com/2026/11/12/introducing-mat-baker-a-free-add-on-for-baking-procedural-materials/">BlenderNation &#8599;</a><a href="https://x.com/ModelingTechNT">ModelingTechNote &#8599;</a><a href="https://addonradar.com/addon/mat-baker/">AddonRadar &#8599;</a></p>
+   <div class="bt"><a class="b1" href="https://github.com/sanjaya3d/Mat-Baker">Get Mat-Baker</a></div></div></article>
+  <article class="pc l"><img src="images/lipi-preview.png" loading="lazy" alt="LIPI typing Sinhala live from Singlish">
+   <div class="pb2"><div class="ph"><img src="images/lipi.png" alt="" width="54" height="54"><div><h3>LIPI</h3><small>Free Sinhala typing for Windows</small></div></div>
+   <p class="mu">Type Singlish in any Windows app and get Sinhala live as you type, in Unicode or FM Abhaya. A tiny Rust program with no libraries and no installer.</p>
+   <div class="pg2"><span>Unicode</span><span>FM Abhaya</span><span>Works offline</span><span>GPL-3.0</span></div>
+   <div class="bt"><a class="b1" href="https://github.com/sanjaya3d/LIPI">Get LIPI</a><a class="b2" href="https://sanjaya3d.github.io/LIPI/">Website</a></div></div></article>
+ </div>
+</section>
 </main>
 
 <footer>
  <div class="fgd">
   <div><a class="lg" href="#top" style="padding:0"><img src="images/drive-rig-icon.svg" alt="" width="24" height="24">Drive-Rig</a><p class="mu" style="margin-top:12px;max-width:32ch;font-size:14px">Constraint-based vehicle rigs with suspension and body dynamics, for Blender.</p></div>
   <div><h4>Product</h4><a href="#why">Motion</a><a href="#features">Features</a><a href="#calc">Ackermann</a><a href="#install">Install</a><a href="#faq">FAQ</a></div>
-  <div><h4>Try it</h4><a href="#flow">Run the test</a><a href="#flow">Switch the animation mode</a><a href="#why">Pick a motion</a><a href="#calc">Move the sliders</a></div>
+  <div><h4>Try it</h4><a href="#flow">See how it works</a><a href="#why">Pick a motion</a><a href="#calc">Move the sliders</a></div>
   <div><h4>Project</h4><a data-r="" href="https://github.com/sanjaya3d">Source code</a><a data-r="/blob/main/docs/MANUAL.md" href="https://github.com/sanjaya3d">Documentation</a><a data-r="/issues" href="https://github.com/sanjaya3d">Report an issue</a><a href="https://sanjaya3d.github.io/portfolio/">Made by SANJAYA3D</a><a href="https://ko-fi.com/F7W62AV7HB">Support on Ko-fi</a><a href="https://github.com/sanjaya3d/Mat-Baker">Mat-Baker</a><a href="https://github.com/sanjaya3d/LIPI">LIPI</a></div>
  </div>
  <div class="fb"><span>Free and open source, GPL-3.0-or-later. Version 1.5.0.</span><span>Designed and developed by SANJAYA3D</span></div>
@@ -282,7 +316,7 @@ kbd,.wm,summary{font-family:var(--sf)}kbd{font-weight:700;font-size:21px}summary
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const REPO='https://github.com/sanjaya3d/drive-rig';   // change this if your repository has another name
+const REPO='https://github.com/sanjaya3d/Drive-Rig';   // change this if your repository has another name
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $$('[data-r]').forEach(a=>a.href=REPO+a.dataset.r);
 
@@ -300,31 +334,15 @@ $$('.rv,#wm').forEach(e=>io.observe(e))})();
 (()=>{const t=['Wheel rotation','Ackermann steering','Rear-wheel steering','Brakes','Independent suspension','Body dynamics','Follow Path','WASD driving','Colour-coded controllers','Update Rig'];
 const h=t.map(x=>`<span><b>+</b>${x}</span>`).join('');$('#tr').innerHTML=h+h})();
 
-/* the flow */
-(()=>{const S=[
-{t:'Parts picked',x:'Body, the direction it faces and the four wheels. Brakes and a ground mesh are optional.'},
-{t:'Sides checked',x:'Setup flags a tyre on the wrong side, a wrong forward axis, duplicate objects and misplaced brakes in red before you build.'},
-{t:'Build Drive-Rig',x:'Bones, colour-coded controllers, constraints and drivers are made from your own meshes. Wheel radius is measured for you.'},
-{t:'Drive with WASD',x:'Gas, brake, steer, handbrake and boost. With Record Animation on, the drive becomes keyframes.'},
-{t:'Follow a path',x:'Pick a curve and the car drives it with automatic steering, or drag the Position on Path bar to move it live.'},
-{t:'Bake Motion',x:'Turns the Root animation into wheel spin, steering and body dynamics keyframes.'}];
-const st=$$('.st'),lk=$$('.lk'),sts=$('#sts'),mode=$$('#mode button'),rear=$('#rear'),brk=$('#brk');let m=0,busy=false,sel=2;
-const vals=()=>({n1:rear.getAttribute('aria-checked')==='true'?4:2,n2:4,n3:brk.getAttribute('aria-checked')==='true'?4:0,n4:6});
-const cnt=(id,to)=>{const e=$('#'+id),f=+e.textContent,t0=performance.now();const g=n=>{const k=Math.min(1,(n-t0)/600);e.textContent=Math.round(f+(to-f)*k);if(k<1)requestAnimationFrame(g)};requestAnimationFrame(g)};
-const show=()=>{const v=vals();Object.keys(v).forEach(k=>cnt(k,v[k]))};
-const detail=i=>{sel=i;st.forEach((s,j)=>s.classList.toggle('sel',j===i));$('#dt').innerHTML=`<small>Selected step</small><h3>${S[i].t}</h3><p>${S[i].x}</p>`};
-const branch=()=>{st[3].classList.toggle('off',m!==0);st[4].classList.toggle('off',m!==1)};
-const clear=()=>{st.forEach(s=>s.classList.remove('lit'));lk.forEach(l=>l.classList.remove('on'))};
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const run=async()=>{if(busy)return;busy=true;clear();['n1','n2','n3','n4'].forEach(k=>$('#'+k).textContent=0);sts.textContent='Running';sts.className='sts r';
- const seq=[0,1,2,m?4:3,5];for(let k=0;k<seq.length;k++){st[seq[k]].classList.add('lit');if(k>0){const li=seq[k]===5?3:Math.min(seq[k],3)-0;lk[Math.min(k-1,3)].classList.add('on')}await wait(520)}
- show();sts.textContent='Done: 4 wheels rigged';sts.className='sts d';busy=false};
-st.forEach((s,i)=>s.onclick=()=>detail(i));$('#run').onclick=run;
-mode.forEach(b=>b.onclick=()=>{m=+b.dataset.v;mode.forEach(x=>x.setAttribute('aria-pressed',x===b));branch();if(!busy&&sts.className==='sts d')run()});
-[rear,brk].forEach(b=>b.onclick=()=>{b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true');if(!busy&&sts.className==='sts d')show()});
-branch();detail(2);
-const win=$('#win');const go=()=>{win.classList.add('up');setTimeout(run,1300)};
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){win.classList.add('up');run()}else setTimeout(go,2600)})();
+/* the flow: a simple loop that lights each step in turn */
+(()=>{const fs=$$('.fs'),fk=$$('.fk'),res=$('#fres');let k=0;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){fs.forEach(x=>x.classList.add('lit'));fk.forEach(x=>x.classList.add('on'));res.classList.add('on');return}
+const tick=()=>{if(k<4){fs[k].classList.add('lit');if(k>0)fk[k-1].classList.add('on')}else if(k===4)res.classList.add('on');else if(k>=7){fs.forEach(x=>x.classList.remove('lit'));fk.forEach(x=>x.classList.remove('on'));res.classList.remove('on');k=-1}k++};
+setTimeout(()=>{tick();setInterval(tick,1100)},2400)})();
+
+/* demo video: set YT_ID to a YouTube video ID and the demo section appears */
+(()=>{const YT_ID='';if(!YT_ID)return;$('#demo').hidden=false;$('#wd').hidden=false;const b=$('#yt');$('#yti').src=`https://i.ytimg.com/vi/${YT_ID}/maxresdefault.jpg`;
+b.onclick=()=>{b.parentNode.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${YT_ID}?autoplay=1&rel=0" title="Drive-Rig demo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}})();
 
 /* motion plays */
 (()=>{const M={dive:{c:'#4a90ff',t:'Brake dive',p:'When you brake, weight shifts forward and the nose dips. The springs then settle the body back.',l:['Brake','Nose dips','Settles']},
